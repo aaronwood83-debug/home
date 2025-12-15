@@ -1,0 +1,36 @@
+Senior Software Engineer - Example Tech Company
+
+About Us:
+Example Tech Company is a leading innovator in cloud computing and AI solutions.
+
+Job Description:
+We are seeking a talented Senior Software Engineer to join our growing team. You will work on cutting-edge projects involving distributed systems, microservices, and cloud infrastructure.
+
+Responsibilities:
+- Design and implement scalable backend services
+- Collaborate with cross-functional teams
+- Write clean, maintainable code
+- Participate in code reviews and mentoring
+- Contribute to architectural decisions
+
+Requirements:
+- 5+ years of software engineering experience
+- Strong proficiency in Python, Java, or Go
+- Experience with cloud platforms (AWS, GCP, or Azure)
+- Knowledge of microservices architecture
+- Excellent problem-solving skills
+- Strong communication abilities
+
+Nice to Have:
+- Experience with Kubernetes and Docker
+- Knowledge of CI/CD pipelines
+- Contributions to open-source projects
+
+Benefits:
+- Competitive salary
+- Health insurance
+- 401(k) matching
+- Remote work options
+- Professional development budget
+
+This is an example job description file. Replace this with actual job postings when using the tool.
