@@ -1,0 +1,225 @@
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement ("Agreement") is made and entered into as of February 1, 2025 (the
+"Effective Date"), by and between:
+
+Digital Innovations LLC, a California limited liability company with its principal place of business
+at 500 Tech Way, San Francisco, CA 94107 ("Company")
+
+AND
+
+Jane Smith, an individual residing at 789 Developer Street, Austin, TX 78701 ("Employee")
+
+RECITALS
+
+WHEREAS, Company desires to employ Employee as a Senior Software Developer; and
+
+WHEREAS, Employee desires to be employed by Company in such capacity;
+
+NOW, THEREFORE, in consideration of the mutual covenants and agreements contained herein, and for
+other good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged,
+the parties agree as follows:
+
+1. POSITION AND DUTIES
+
+1.1 Position. Company hereby employs Employee in the position of Senior Software Developer,
+reporting to the Chief Technology Officer.
+
+1.2 Duties. Employee shall perform such duties as are customarily associated with such position and
+such other duties as may be assigned by Company from time to time. Employee's primary
+responsibilities shall include software development, code review, technical documentation, and
+mentoring junior developers.
+
+1.3 Devotion of Time. Employee agrees to devote Employee's full professional time, attention, and
+energies to the business and affairs of Company and to perform Employee's duties diligently,
+competently, and in a professional manner.
+
+1.4 No Conflicting Activities. During employment, Employee shall not engage in any other employment,
+occupation, consulting, or business activity that would create a conflict of interest with Company's
+business or that would interfere with Employee's duties hereunder.
+
+2. COMPENSATION
+
+2.1 Base Salary. Company shall pay Employee a base salary at the rate of One Hundred Forty-Five
+Thousand Dollars ($145,000) per year, payable in accordance with Company's standard payroll
+practices (currently bi-weekly).
+
+2.2 Performance Bonus. Employee may be eligible for an annual performance bonus, the amount and
+payment of which shall be determined by Company in its sole and absolute discretion based on
+Employee's performance and Company's financial results. Company reserves the right to modify or
+discontinue the bonus program at any time.
+
+2.3 Salary Review. Employee's compensation may be reviewed annually, but Company is under no
+obligation to increase Employee's salary or bonus opportunity.
+
+3. BENEFITS
+
+3.1 Health Insurance. Employee shall be eligible to participate in Company's health insurance plan,
+subject to the terms and conditions of such plan. Employee is responsible for any employee
+contributions required under the plan.
+
+3.2 Paid Time Off. Employee shall accrue fifteen (15) days of paid time off ("PTO") per calendar
+year, accruing monthly at a rate of 1.25 days per month. PTO must be approved in advance by
+Employee's manager. Unused PTO does not carry over to subsequent years.
+
+3.3 Retirement Plan. Employee shall be eligible to participate in Company's 401(k) retirement plan
+after completing twelve (12) months of continuous employment, subject to the terms and conditions
+of such plan.
+
+3.4 Other Benefits. Employee may be eligible for such other benefits as Company may make available
+to its employees from time to time, subject to the terms and conditions of the applicable benefit
+plans.
+
+3.5 Modification of Benefits. Company reserves the right to modify, suspend, or discontinue any
+employee benefit plan or program at any time.
+
+4. CONFIDENTIALITY AND INTELLECTUAL PROPERTY ASSIGNMENT
+
+4.1 Confidential Information. Employee acknowledges that during employment, Employee will have
+access to and learn about Confidential Information, defined as any information not generally known
+to the public, including but not limited to: trade secrets, business plans, financial information,
+customer lists, vendor information, software code, algorithms, technical specifications, product
+roadmaps, marketing strategies, and personnel information.
+
+4.2 Confidentiality Obligations. Employee agrees to hold all Confidential Information in strict
+confidence and not to use or disclose any Confidential Information except as necessary to perform
+duties for Company. These obligations shall survive termination of employment indefinitely.
+
+4.3 Assignment of Inventions. Employee agrees that all Work Product (as defined below) shall be the
+sole and exclusive property of Company. "Work Product" means all inventions, discoveries,
+improvements, ideas, know-how, processes, techniques, methods, works of authorship, and other
+intellectual property, whether or not patentable or copyrightable, that are:
+
+(a) Created, conceived, reduced to practice, or developed by Employee, either alone or with others,
+during the period of employment, whether or not during working hours or using Company resources; OR
+
+(b) Created, conceived, reduced to practice, or developed by Employee within twelve (12) months
+following the termination of employment, regardless of the reason for termination.
+
+4.4 Prior Inventions. Employee has disclosed on Exhibit A attached hereto all inventions, if any,
+that were made by Employee prior to employment with Company that Employee desires to exclude from
+the scope of this Agreement. If no such list is attached, Employee represents that there are no
+such inventions.
+
+4.5 Assignment Documents. Employee agrees to execute any and all documents necessary to effectuate
+the assignment of Work Product to Company, and Employee hereby appoints Company as Employee's
+attorney-in-fact for such purpose.
+
+5. NON-COMPETE AND NON-SOLICITATION
+
+5.1 Non-Competition. During employment and for a period of twenty-four (24) months following the
+termination of employment for any reason, Employee agrees not to, directly or indirectly:
+
+(a) Engage in any business or enterprise that competes with Company's business;
+(b) Provide services to any competitor of Company in any capacity; or
+(c) Own any interest in any competitor of Company (except passive ownership of less than 1% of a
+publicly traded company).
+
+For purposes of this Agreement, "competitor" means any person or entity that develops, markets, or
+sells products or services similar to or competitive with those of Company.
+
+The geographic scope of this restriction shall be a one hundred (100) mile radius of any office
+location of Company.
+
+5.2 Non-Solicitation of Employees. During employment and for twenty-four (24) months following
+termination, Employee shall not, directly or indirectly, solicit, recruit, or induce any employee
+of Company to terminate employment with Company or to accept employment with any other entity.
+
+5.3 Non-Solicitation of Customers. During employment and for twenty-four (24) months following
+termination, Employee shall not, directly or indirectly, solicit or attempt to solicit any customer
+or client of Company for purposes of providing products or services competitive with those of
+Company.
+
+6. TERMINATION
+
+6.1 At-Will Employment. Employee's employment with Company is "at-will," meaning that either
+Employee or Company may terminate the employment relationship at any time, with or without cause,
+and with or without advance notice.
+
+6.2 Termination for Cause. Company may terminate Employee's employment for Cause, effective
+immediately upon written notice. For purposes of this Agreement, "Cause" means:
+
+(a) Performance that fails to meet Company's expectations or standards;
+(b) Violation of any Company policy or procedure;
+(c) Any act of dishonesty, fraud, or misconduct;
+(d) Failure to achieve assigned objectives or deliverables;
+(e) Insubordination or failure to follow lawful directives;
+(f) Any conduct that, in Company's judgment, is detrimental to Company's interests.
+
+6.3 No Severance. Employee acknowledges and agrees that Employee shall not be entitled to any
+severance payment or benefit upon termination of employment for any reason, unless otherwise
+required by law.
+
+6.4 Return of Property. Upon termination, Employee shall immediately return to Company all Company
+property, including but not limited to: computers, mobile devices, documents, files, data, keys,
+access cards, and any other materials belonging to Company.
+
+7. WORK SCHEDULE AND AVAILABILITY
+
+7.1 Work Hours. Employee's normal work hours shall be 9:00 AM to 6:00 PM Pacific Time, Monday
+through Friday, or such other hours as Company may designate.
+
+7.2 Additional Hours. Employee acknowledges that the nature of the position may require work
+outside of normal business hours, including evenings, weekends, and holidays. Employee agrees to be
+available for work-related communications and tasks outside of normal business hours as needed to
+meet business requirements.
+
+7.3 Exempt Status. Employee understands and agrees that this position is classified as exempt from
+overtime pay requirements under federal and state law. Employee shall not receive additional
+compensation for hours worked beyond forty (40) hours per week.
+
+8. MODIFICATION OF TERMS
+
+8.1 Right to Modify. Company reserves the right to modify the terms and conditions of Employee's
+employment, including but not limited to compensation, benefits, title, duties, and reporting
+structure, at any time upon thirty (30) days written notice to Employee.
+
+8.2 Acceptance of Modifications. Employee's continued employment following such notice shall
+constitute acceptance of the modified terms.
+
+9. DISPUTE RESOLUTION
+
+9.1 Waiver of Class Actions. Employee agrees to waive any right to participate in or receive money
+or any other relief from any class, collective, or representative proceeding against Company.
+Employee agrees to bring any claims against Company only in Employee's individual capacity.
+
+9.2 Arbitration. Any dispute, claim, or controversy arising out of or relating to this Agreement or
+Employee's employment shall be resolved by final and binding arbitration administered by JAMS in
+accordance with its Employment Arbitration Rules.
+
+9.3 Individual Arbitration Only. The arbitration shall be conducted on an individual basis only.
+Class arbitrations, collective arbitrations, and representative arbitrations are not permitted.
+
+9.4 Costs. Each party shall bear its own attorneys' fees and costs. The arbitrator's fees and
+administrative costs shall be split equally between the parties.
+
+10. GENERAL PROVISIONS
+
+10.1 Governing Law. This Agreement shall be governed by and construed in accordance with the laws
+of the State of California, without regard to conflicts of law principles.
+
+10.2 Entire Agreement. This Agreement constitutes the entire agreement between the parties
+regarding Employee's employment and supersedes all prior agreements, understandings, and
+representations, whether oral or written.
+
+10.3 Severability. If any provision of this Agreement is found to be invalid or unenforceable, the
+remaining provisions shall remain in full force and effect, and the invalid provision shall be
+modified to the minimum extent necessary to make it enforceable.
+
+10.4 Survival. Sections 4 (Confidentiality and IP Assignment), 5 (Non-Compete and Non-Solicitation),
+and 9 (Dispute Resolution) shall survive termination of employment.
+
+EMPLOYEE ACKNOWLEDGES THAT EMPLOYEE HAS READ THIS AGREEMENT CAREFULLY, UNDERSTANDS ITS TERMS, HAS
+HAD AN OPPORTUNITY TO CONSULT WITH AN ATTORNEY, AND VOLUNTARILY AGREES TO BE BOUND BY ITS TERMS.
+
+DIGITAL INNOVATIONS LLC                      EMPLOYEE
+
+By: _________________________                _________________________
+Name: Michael Chen                           Jane Smith
+Title: Chief Executive Officer
+Date: February 1, 2025                       Date: February 1, 2025
+
+
+EXHIBIT A - PRIOR INVENTIONS
+
+None disclosed.

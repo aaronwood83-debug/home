@@ -1,0 +1,248 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement ("Agreement") is entered into as of March 1, 2025 (the
+"Effective Date"), by and between:
+
+InnovateCo Technologies Inc., a Delaware corporation with its principal place of business at
+1000 Innovation Drive, Boston, MA 02101 ("InnovateCo")
+
+AND
+
+Strategic Partners Group LLC, a New York limited liability company with its principal place of
+business at 200 Park Avenue, New York, NY 10166 ("SPG")
+
+(Each a "Party" and collectively the "Parties")
+
+RECITALS
+
+WHEREAS, the Parties wish to explore a potential business relationship (the "Purpose"); and
+
+WHEREAS, in connection with the Purpose, the Parties may disclose to each other certain confidential
+and proprietary information; and
+
+WHEREAS, the Parties desire to protect the confidentiality of such information;
+
+NOW, THEREFORE, in consideration of the mutual covenants and agreements contained herein, and for
+other good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged,
+the Parties agree as follows:
+
+1. DEFINITION OF CONFIDENTIAL INFORMATION
+
+1.1 "Confidential Information" means any and all information disclosed by one Party (the "Disclosing
+Party") to the other Party (the "Receiving Party"), whether orally, in writing, electronically, or
+in any other form, including but not limited to:
+
+(a) Business information: business plans, strategies, forecasts, financial information, budgets,
+projections, pricing information, and customer lists;
+
+(b) Technical information: inventions, discoveries, concepts, ideas, designs, specifications,
+drawings, blueprints, diagrams, models, prototypes, samples, algorithms, source code, software,
+data, databases, and technical data;
+
+(c) Commercial information: marketing plans, sales strategies, distribution methods, supplier
+information, vendor lists, and market research;
+
+(d) Personnel information: employee information, compensation data, and organizational structure;
+
+(e) Intellectual property: patents, patent applications, trade secrets, trademarks, copyrights, and
+know-how; and
+
+(f) Any other information that is marked as "Confidential," "Proprietary," or with a similar
+designation, or that would reasonably be considered confidential given the nature of the information
+and the circumstances of disclosure.
+
+1.2 If information is disclosed orally or visually, it shall be considered Confidential Information
+only if the Disclosing Party identifies it as confidential at the time of disclosure.
+
+2. OBLIGATIONS OF RECEIVING PARTY
+
+2.1 Confidentiality. The Receiving Party agrees to:
+
+(a) Hold all Confidential Information in strict confidence;
+
+(b) Not disclose any Confidential Information to any third party without the prior written consent
+of the Disclosing Party, except as permitted under Section 2.2;
+
+(c) Use the Confidential Information solely for the Purpose and not for any other purpose;
+
+(d) Protect the Confidential Information using the same degree of care that it uses to protect its
+own confidential information of a similar nature, but in no event less than reasonable care;
+
+(e) Not copy, reproduce, or create derivative works from any Confidential Information except as
+reasonably necessary for the Purpose; and
+
+(f) Not reverse engineer, disassemble, or decompile any prototypes, software, or other tangible
+objects that embody the Confidential Information.
+
+2.2 Permitted Disclosures. The Receiving Party may disclose Confidential Information to its
+employees, officers, directors, consultants, advisors, and legal counsel (collectively,
+"Representatives") who have a legitimate need to know such information for the Purpose, provided
+that:
+
+(a) Such Representatives are informed of the confidential nature of the information and are bound
+by confidentiality obligations at least as restrictive as those contained in this Agreement; and
+
+(b) The Receiving Party remains responsible for any breach of this Agreement by its Representatives.
+
+2.3 Required Disclosures. If the Receiving Party is required by law, regulation, or court order to
+disclose any Confidential Information, the Receiving Party shall:
+
+(a) Promptly notify the Disclosing Party of such requirement (to the extent legally permissible);
+
+(b) Cooperate with the Disclosing Party in seeking a protective order or other appropriate remedy;
+and
+
+(c) Disclose only that portion of the Confidential Information that is legally required to be
+disclosed.
+
+3. EXCLUSIONS FROM CONFIDENTIAL INFORMATION
+
+The obligations set forth in Section 2 shall not apply to any information that:
+
+(a) Is or becomes publicly available through no breach of this Agreement by the Receiving Party;
+
+(b) Was rightfully in the possession of the Receiving Party prior to disclosure by the Disclosing
+Party, as evidenced by the Receiving Party's written records;
+
+(c) Is independently developed by the Receiving Party without use of or reference to the Confidential
+Information, as evidenced by the Receiving Party's written records;
+
+(d) Is rightfully received by the Receiving Party from a third party without breach of any
+confidentiality obligation; or
+
+(e) Is approved for release by written authorization of the Disclosing Party.
+
+The Receiving Party bears the burden of proving that any information falls within one of these
+exclusions.
+
+4. TERM AND TERMINATION
+
+4.1 Term. This Agreement shall commence on the Effective Date and continue for a period of five (5)
+years, unless earlier terminated by either Party upon thirty (30) days prior written notice to the
+other Party.
+
+4.2 Survival. The obligations of confidentiality set forth in this Agreement shall survive
+termination of this Agreement and continue for an additional period of five (5) years following the
+date of termination, for a total of ten (10) years of confidentiality protection from the Effective
+Date (or from the date of disclosure for information disclosed later in the term).
+
+5. RETURN OR DESTRUCTION OF MATERIALS
+
+5.1 Upon termination of this Agreement or upon the written request of the Disclosing Party at any
+time, the Receiving Party shall, at the Disclosing Party's option:
+
+(a) Promptly return to the Disclosing Party all materials containing or reflecting any Confidential
+Information, including all copies, notes, summaries, analyses, or derivative works thereof; or
+
+(b) Destroy all such materials and provide written certification signed by an authorized officer
+confirming such destruction.
+
+5.2 Notwithstanding the foregoing, the Receiving Party may retain one copy of Confidential
+Information solely for the purpose of monitoring its compliance with this Agreement, provided that
+such copy remains subject to the confidentiality obligations herein.
+
+5.3 The Receiving Party may also retain Confidential Information that is electronically stored in
+archival or backup systems in accordance with its standard backup and retention policies, provided
+that such information remains subject to the confidentiality obligations herein.
+
+6. NO LICENSE OR RIGHTS GRANTED
+
+6.1 No License. Nothing in this Agreement grants the Receiving Party any license, right, or interest
+in or to any intellectual property rights of the Disclosing Party, including any patents, patent
+applications, trademarks, copyrights, or trade secrets.
+
+6.2 No Obligation to Disclose. Neither Party is obligated to disclose any Confidential Information
+to the other Party.
+
+6.3 No Obligation to Proceed. This Agreement does not obligate either Party to proceed with any
+transaction or business relationship.
+
+7. REMEDIES
+
+7.1 Irreparable Harm. The Parties acknowledge and agree that:
+
+(a) A breach of this Agreement may cause irreparable harm to the Disclosing Party for which monetary
+damages alone would be an insufficient remedy; and
+
+(b) In the event of an actual or threatened breach, the Disclosing Party shall be entitled to seek
+equitable relief, including injunctive relief and specific performance, without the necessity of
+proving actual damages or posting a bond.
+
+7.2 Cumulative Remedies. The remedies provided in this Section 7 are cumulative and in addition to
+any other remedies available at law or in equity.
+
+7.3 Attorney's Fees. In any action to enforce the terms of this Agreement, the prevailing Party
+shall be entitled to recover its reasonable attorneys' fees, costs, and expenses from the other
+Party.
+
+8. REPRESENTATIONS AND WARRANTIES
+
+Each Party represents and warrants that:
+
+(a) It has the full right, power, and authority to enter into this Agreement and perform its
+obligations hereunder;
+
+(b) The execution and performance of this Agreement does not conflict with any other agreement to
+which it is a party; and
+
+(c) It will comply with all applicable laws and regulations in connection with this Agreement.
+
+9. NO WARRANTY
+
+ALL CONFIDENTIAL INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING WITHOUT LIMITATION ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+OR NON-INFRINGEMENT. THE DISCLOSING PARTY SHALL NOT BE LIABLE FOR ANY ERRORS OR OMISSIONS IN THE
+CONFIDENTIAL INFORMATION.
+
+10. GENERAL PROVISIONS
+
+10.1 Governing Law. This Agreement shall be governed by and construed in accordance with the laws
+of the State of Delaware, without regard to its conflicts of law principles.
+
+10.2 Jurisdiction and Venue. Each Party irrevocably consents to the exclusive jurisdiction and venue
+of the state and federal courts located in Wilmington, Delaware for any action arising out of or
+relating to this Agreement.
+
+10.3 Entire Agreement. This Agreement constitutes the entire agreement between the Parties regarding
+the subject matter hereof and supersedes all prior and contemporaneous agreements, understandings,
+representations, and discussions, whether oral or written.
+
+10.4 Amendment. This Agreement may be amended or modified only by a written instrument signed by
+authorized representatives of both Parties.
+
+10.5 Waiver. No waiver of any provision of this Agreement shall be effective unless in writing and
+signed by the Party against whom such waiver is sought to be enforced. No waiver of any breach shall
+constitute a waiver of any other or subsequent breach.
+
+10.6 Severability. If any provision of this Agreement is held to be invalid, illegal, or
+unenforceable, the validity, legality, and enforceability of the remaining provisions shall not be
+affected or impaired thereby.
+
+10.7 Assignment. Neither Party may assign this Agreement or any rights or obligations hereunder
+without the prior written consent of the other Party. Any attempted assignment in violation of this
+Section shall be null and void. This Agreement shall be binding upon and inure to the benefit of
+the Parties and their respective permitted successors and assigns.
+
+10.8 Counterparts. This Agreement may be executed in counterparts, each of which shall be deemed an
+original and all of which together shall constitute one and the same instrument.
+
+10.9 Notices. All notices under this Agreement shall be in writing and shall be deemed given when:
+(a) delivered personally; (b) sent by confirmed facsimile or email; (c) sent by commercial overnight
+courier with written verification of receipt; or (d) five (5) business days after being sent by
+certified or registered mail, return receipt requested, postage prepaid. Notices shall be sent to
+the addresses set forth above or to such other address as a Party may designate by written notice.
+
+10.10 Independent Contractors. The Parties are independent contractors. Nothing in this Agreement
+creates any partnership, joint venture, agency, or employment relationship between the Parties.
+
+10.11 Force Majeure. Neither Party shall be liable for any failure or delay in performance under
+this Agreement due to causes beyond its reasonable control.
+
+IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date.
+
+INNOVATECO TECHNOLOGIES INC.                 STRATEGIC PARTNERS GROUP LLC
+
+By: _________________________                By: _________________________
+Name: Dr. Emily Zhang                        Name: David Martinez
+Title: Chief Executive Officer               Title: Managing Partner
+Date: March 1, 2025                          Date: March 1, 2025
