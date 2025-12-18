@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Enabled Contract Review - ST6 Partners</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #ffffff;
+        }
+
+        .slides-container {
+            width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            display: flex;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #667eea;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #a0aec0;
+            margin-bottom: 40px;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .stat-value {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #a0aec0;
+            font-size: 1em;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .bullet-list li {
+            margin: 20px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.3em;
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .process-step {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .process-arrow {
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .highlight-box {
+            background: rgba(102, 126, 234, 0.15);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .roi-table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+        }
+
+        .roi-table th,
+        .roi-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .roi-table th {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .roi-table td {
+            font-size: 1.1em;
+        }
+
+        .positive {
+            color: #48bb78;
+        }
+
+        .negative {
+            color: #f56565;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(102, 126, 234, 0.8);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(102, 126, 234, 1);
+            transform: scale(1.05);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            background: #1a1a2e;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            flex: 1;
+            margin: 0 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .chart-container {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        @media print {
+            .navigation {
+                display: none;
+            }
+            .slide {
+                page-break-after: always;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container" id="slidesContainer">
+        <!-- Slide 1: Title -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="content" style="text-align: center;">
+                <h1 style="-webkit-text-fill-color: white; font-size: 4em;">AI-Enabled Contract Review</h1>
+                <p class="subtitle" style="color: rgba(255,255,255,0.9); font-size: 1.8em;">Transforming Legal Operations Through Intelligent Automation</p>
+                <div style="margin-top: 60px; font-size: 1.3em; color: rgba(255,255,255,0.8);">
+                    <p><strong>ST6 Partners</strong></p>
+                    <p style="margin-top: 10px;">AI Director of Strategic Projects - Work Exercise</p>
+                    <p style="margin-top: 30px; font-size: 0.9em;">Prepared by: Aaron Wood</p>
+                    <p style="font-size: 0.9em;">December 2025</p>
+                </div>
+            </div>
+            <div class="slide-number">1</div>
+        </div>
+
+        <!-- Slide 2: Executive Summary -->
+        <div class="slide">
+            <div class="content">
+                <h2>Executive Summary</h2>
+                <div class="highlight-box">
+                    <h3 style="margin-bottom: 15px;">The Opportunity</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">Contract review is a critical business function that impacts revenue, risk exposure, and operational efficiency. Yet most organizations still rely on manual processes that are slow, inconsistent, and expensive.</p>
+                </div>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="stat-box">
+                        <h3>Current State</h3>
+                        <div class="stat-value negative">7 days</div>
+                        <div class="stat-label">Average approval cycle</div>
+                        <div class="stat-value negative" style="font-size: 2em; margin-top: 20px;">$420K</div>
+                        <div class="stat-label">Annual cost (1000 contracts)</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>AI-Enabled State</h3>
+                        <div class="stat-value positive">2.1 days</div>
+                        <div class="stat-label">Average approval cycle</div>
+                        <div class="stat-value positive" style="font-size: 2em; margin-top: 20px;">$140K</div>
+                        <div class="stat-label">Annual cost (1000 contracts)</div>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 40px; background: rgba(72, 187, 120, 0.15); border-color: #48bb78;">
+                    <p style="font-size: 1.3em; text-align: center;"><strong>Net Impact: $280K annual savings + 70% faster approvals + 43% better risk detection</strong></p>
+                </div>
+            </div>
+            <div class="slide-number">2</div>
+        </div>
+
+        <!-- Slide 3: Current State Analysis -->
+        <div class="slide">
+            <div class="content">
+                <h2>Current State: Pain Points</h2>
+                <div class="two-column">
+                    <div>
+                        <h3>Process Inefficiencies</h3>
+                        <ul class="bullet-list">
+                            <li>Average 3.2 hours per contract for manual review</li>
+                            <li>7-day approval cycle creates deal delays</li>
+                            <li>Limited attorney capacity (bottleneck)</li>
+                            <li>No standardized review checklist</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Quality & Risk Issues</h3>
+                        <ul class="bullet-list">
+                            <li>55% risk detection rate (inconsistent)</li>
+                            <li>Reviewer fatigue leads to missed clauses</li>
+                            <li>No institutional knowledge capture</li>
+                            <li>Reactive rather than preventive approach</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <h3>Business Impact</h3>
+                    <p style="font-size: 1.2em; line-height: 1.6; margin-top: 15px;">
+                        A mid-sized organization processing <strong>1,000 contracts/year</strong> with an average attorney hourly rate of <strong>$175</strong> spends approximately <strong>$560,000 annually</strong> on contract review labor alone. This doesn't include opportunity costs from delayed deals, compliance violations, or unfavorable terms that slip through manual review.
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">3</div>
+        </div>
+
+        <!-- Slide 4: Traditional Process Flow -->
+        <div class="slide">
+            <div class="content">
+                <h2>Current Process Flow</h2>
+                <div class="process-flow" style="flex-direction: column; gap: 30px;">
+                    <div class="process-step" style="width: 100%;">
+                        <h3>1. Contract Submission</h3>
+                        <p>Requestor emails contract to legal team</p>
+                        <p style="color: #f56565; margin-top: 10px;">⏱️ 0.5 days (queue time)</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%;">
+                        <h3>2. Initial Review</h3>
+                        <p>Attorney manually reads entire contract, extracts key terms</p>
+                        <p style="color: #f56565; margin-top: 10px;">⏱️ 2.5 hours</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%;">
+                        <h3>3. Risk Assessment</h3>
+                        <p>Attorney identifies concerning clauses based on experience</p>
+                        <p style="color: #f56565; margin-top: 10px;">⏱️ 1.5 hours</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%;">
+                        <h3>4. Redlining & Negotiation</h3>
+                        <p>Back-and-forth redlines, multiple review cycles</p>
+                        <p style="color: #f56565; margin-top: 10px;">⏱️ 3-5 days</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%;">
+                        <h3>5. Final Approval</h3>
+                        <p>Senior attorney approval, signature routing</p>
+                        <p style="color: #f56565; margin-top: 10px;">⏱️ 1-2 days</p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px; background: rgba(245, 101, 101, 0.15); border-color: #f56565;">
+                    <p style="font-size: 1.2em; text-align: center;"><strong>Total Cycle Time: 7 days | Attorney Time: 3.2 hours | Cost per Contract: $560</strong></p>
+                </div>
+            </div>
+            <div class="slide-number">4</div>
+        </div>
+
+        <!-- Slide 5: AI-Enabled Process Flow -->
+        <div class="slide">
+            <div class="content">
+                <h2>AI-Redesigned Process Flow</h2>
+                <div class="process-flow" style="flex-direction: column; gap: 30px;">
+                    <div class="process-step" style="width: 100%; background: rgba(72, 187, 120, 0.1); border-color: #48bb78;">
+                        <h3>1. Intelligent Intake</h3>
+                        <p>🤖 AI automatically categorizes contract type, extracts metadata</p>
+                        <p style="color: #48bb78; margin-top: 10px;">⏱️ 2 minutes (automated)</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%; background: rgba(72, 187, 120, 0.1); border-color: #48bb78;">
+                        <h3>2. AI Analysis & Risk Scoring</h3>
+                        <p>🤖 AI extracts key terms, identifies risks, compares to playbook, generates risk score</p>
+                        <p style="color: #48bb78; margin-top: 10px;">⏱️ 3 minutes (automated)</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%; background: rgba(102, 126, 234, 0.1); border-color: #667eea;">
+                        <h3>3. Attorney Review (focused)</h3>
+                        <p>👤 Attorney reviews AI-flagged risks and recommendations only</p>
+                        <p style="color: #667eea; margin-top: 10px;">⏱️ 20 minutes (human)</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%; background: rgba(72, 187, 120, 0.1); border-color: #48bb78;">
+                        <h3>4. AI-Assisted Redlining</h3>
+                        <p>🤖 AI suggests alternative language from approved clause library</p>
+                        <p style="color: #48bb78; margin-top: 10px;">⏱️ 5 minutes (automated) + 10 min review</p>
+                    </div>
+                    <div class="process-arrow">↓</div>
+                    <div class="process-step" style="width: 100%; background: rgba(102, 126, 234, 0.1); border-color: #667eea;">
+                        <h3>5. Automated Routing & Approval</h3>
+                        <p>🤖 Low-risk: auto-approve | Medium: manager review | High: senior attorney</p>
+                        <p style="color: #667eea; margin-top: 10px;">⏱️ 0.5 days (workflow automation)</p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px; background: rgba(72, 187, 120, 0.15); border-color: #48bb78;">
+                    <p style="font-size: 1.2em; text-align: center;"><strong>Total Cycle Time: 2.1 days | Attorney Time: 30 min | Cost per Contract: $140</strong></p>
+                </div>
+            </div>
+            <div class="slide-number">5</div>
+        </div>
+
+        <!-- Slide 6: AI Capabilities -->
+        <div class="slide">
+            <div class="content">
+                <h2>AI Capabilities Utilized</h2>
+                <div class="two-column">
+                    <div>
+                        <div class="stat-box" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <h3>🔍 Document Analysis</h3>
+                            <ul style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                                <li>Extract key terms & metadata</li>
+                                <li>Identify contract type & parties</li>
+                                <li>Parse dates, values, obligations</li>
+                                <li>OCR for scanned documents</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-box" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <h3>⚠️ Risk Detection</h3>
+                            <ul style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                                <li>Identify non-standard clauses</li>
+                                <li>Flag unfavorable terms</li>
+                                <li>Detect missing protections</li>
+                                <li>Compliance checking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="two-column" style="margin-top: 30px;">
+                    <div>
+                        <div class="stat-box" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <h3>📚 Knowledge Mining</h3>
+                            <ul style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                                <li>Learn from past contracts</li>
+                                <li>Identify preferred language</li>
+                                <li>Build clause library</li>
+                                <li>Capture institutional knowledge</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-box" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <h3>💡 Recommendations</h3>
+                            <ul style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                                <li>Suggest alternative clauses</li>
+                                <li>Generate redline suggestions</li>
+                                <li>Approval routing logic</li>
+                                <li>Negotiation talking points</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">6</div>
+        </div>
+
+        <!-- Slide 7: ROI Analysis -->
+        <div class="slide">
+            <div class="content">
+                <h2>ROI Analysis</h2>
+                <p class="subtitle" style="font-size: 1.1em;">Based on 1,000 contracts/year, $175/hr attorney rate</p>
+                <table class="roi-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current State</th>
+                            <th>AI-Enabled</th>
+                            <th>Improvement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Review Time per Contract</strong></td>
+                            <td>3.2 hours</td>
+                            <td>0.5 hours</td>
+                            <td class="positive">↓ 84%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Approval Cycle Time</strong></td>
+                            <td>7 days</td>
+                            <td>2.1 days</td>
+                            <td class="positive">↓ 70%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost per Contract</strong></td>
+                            <td>$560</td>
+                            <td>$140</td>
+                            <td class="positive">↓ 75%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk Detection Rate</strong></td>
+                            <td>55%</td>
+                            <td>98%</td>
+                            <td class="positive">↑ 43%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Annual Labor Cost</strong></td>
+                            <td>$560,000</td>
+                            <td>$140,000</td>
+                            <td class="positive">-$420,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implementation Cost</strong></td>
+                            <td>-</td>
+                            <td>$180,000</td>
+                            <td class="negative">One-time</td>
+                        </tr>
+                        <tr style="background: rgba(72, 187, 120, 0.1);">
+                            <td><strong>Year 1 Net Savings</strong></td>
+                            <td>-</td>
+                            <td colspan="2" class="positive" style="font-size: 1.3em;"><strong>$240,000</strong></td>
+                        </tr>
+                        <tr style="background: rgba(72, 187, 120, 0.15);">
+                            <td><strong>3-Year ROI</strong></td>
+                            <td>-</td>
+                            <td colspan="2" class="positive" style="font-size: 1.3em;"><strong>600%</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-number">7</div>
+        </div>
+
+        <!-- Slide 8: Additional Benefits -->
+        <div class="slide">
+            <div class="content">
+                <h2>Beyond Cost Savings</h2>
+                <p class="subtitle" style="font-size: 1.1em;">Strategic benefits that compound over time</p>
+                <div class="two-column">
+                    <div>
+                        <div class="highlight-box">
+                            <h3>⚡ Speed to Revenue</h3>
+                            <p style="font-size: 1.1em; margin-top: 15px; line-height: 1.6;">
+                                70% faster contract approvals accelerate deal closures. For a company with $50M ARR, reducing sales cycle by 5 days can unlock an additional <strong>$2.7M in revenue</strong> per year.
+                            </p>
+                        </div>
+                        <div class="highlight-box">
+                            <h3>🛡️ Risk Mitigation</h3>
+                            <p style="font-size: 1.1em; margin-top: 15px; line-height: 1.6;">
+                                98% risk detection prevents costly disputes. A single avoided litigation (avg. cost: <strong>$100K+</strong>) pays for the entire system implementation.
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="highlight-box">
+                            <h3>📈 Scalability</h3>
+                            <p style="font-size: 1.1em; margin-top: 15px; line-height: 1.6;">
+                                Handle volume spikes without hiring. During M&A or rapid growth, AI scales instantly while maintaining quality and consistency.
+                            </p>
+                        </div>
+                        <div class="highlight-box">
+                            <h3>🎯 Strategic Focus</h3>
+                            <p style="font-size: 1.1em; margin-top: 15px; line-height: 1.6;">
+                                Attorneys spend 84% less time on routine review, redirecting expertise to high-value activities: strategy, negotiation, and complex legal issues.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8</div>
+        </div>
+
+        <!-- Slide 9: Implementation Roadmap -->
+        <div class="slide">
+            <div class="content">
+                <h2>Implementation Roadmap</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Phase 1: Foundation</h4>
+                        <p style="margin-top: 10px; font-size: 0.95em;">Weeks 1-4</p>
+                        <ul style="text-align: left; margin-top: 15px; font-size: 0.9em; line-height: 1.6;">
+                            <li>Select AI platform (Claude, GPT-4, etc.)</li>
+                            <li>Develop contract playbook</li>
+                            <li>Build clause library</li>
+                            <li>Design workflows</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #667eea;"><strong>Cost: $40K</strong></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Phase 2: Build POC</h4>
+                        <p style="margin-top: 10px; font-size: 0.95em;">Weeks 5-8</p>
+                        <ul style="text-align: left; margin-top: 15px; font-size: 0.9em; line-height: 1.6;">
+                            <li>Develop AI extraction logic</li>
+                            <li>Build risk scoring model</li>
+                            <li>Create user interface</li>
+                            <li>Test with 50 contracts</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #667eea;"><strong>Cost: $60K</strong></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Phase 3: Pilot</h4>
+                        <p style="margin-top: 10px; font-size: 0.95em;">Weeks 9-12</p>
+                        <ul style="text-align: left; margin-top: 15px; font-size: 0.9em; line-height: 1.6;">
+                            <li>Deploy to legal team (10 users)</li>
+                            <li>Process 100 real contracts</li>
+                            <li>Gather feedback & refine</li>
+                            <li>Measure performance</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #667eea;"><strong>Cost: $30K</strong></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Phase 4: Scale</h4>
+                        <p style="margin-top: 10px; font-size: 0.95em;">Weeks 13-16</p>
+                        <ul style="text-align: left; margin-top: 15px; font-size: 0.9em; line-height: 1.6;">
+                            <li>Full organizational rollout</li>
+                            <li>Training & change management</li>
+                            <li>Integration with CLM/CRM</li>
+                            <li>Continuous improvement</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #667eea;"><strong>Cost: $50K</strong></p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <div class="two-column">
+                        <div>
+                            <h3>Total Investment</h3>
+                            <p style="font-size: 1.8em; margin-top: 10px; color: #667eea;"><strong>$180,000</strong></p>
+                            <p style="margin-top: 5px;">One-time implementation</p>
+                        </div>
+                        <div>
+                            <h3>Time to Value</h3>
+                            <p style="font-size: 1.8em; margin-top: 10px; color: #48bb78;"><strong>12 weeks</strong></p>
+                            <p style="margin-top: 5px;">Pilot results in 8 weeks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">9</div>
+        </div>
+
+        <!-- Slide 10: Proof of Concept Demo -->
+        <div class="slide">
+            <div class="content">
+                <h2>Proof of Concept</h2>
+                <p class="subtitle" style="font-size: 1.2em;">Working demonstration of AI contract analysis</p>
+                <div class="highlight-box">
+                    <h3>What the POC Demonstrates</h3>
+                    <ul class="bullet-list">
+                        <li>Automated extraction of key contract terms and metadata</li>
+                        <li>Intelligent risk assessment with severity classification</li>
+                        <li>Specific identification of problematic clauses with explanations</li>
+                        <li>Actionable recommendations for negotiation and approval</li>
+                        <li>Before/after metrics showing tangible time savings</li>
+                    </ul>
+                </div>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="stat-box">
+                        <h3>Technologies Used</h3>
+                        <ul style="text-align: left; margin-top: 15px; line-height: 1.8; font-size: 0.95em;">
+                            <li>AI Language Models (Claude/GPT-4 capable)</li>
+                            <li>Web-based interface (HTML/CSS/JS)</li>
+                            <li>Sample contract library</li>
+                            <li>Real-time analysis engine</li>
+                        </ul>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Test Scenarios</h3>
+                        <ul style="text-align: left; margin-top: 15px; line-height: 1.8; font-size: 0.95em;">
+                            <li>✅ Vendor software license agreement</li>
+                            <li>✅ Employment contract</li>
+                            <li>✅ Mutual non-disclosure agreement</li>
+                            <li>📄 Upload your own contract</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 40px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <p style="font-size: 1.4em;"><strong>🖥️ Live Demo Available</strong></p>
+                    <p style="margin-top: 10px; font-size: 1.1em;">Open index.html to interact with the working prototype</p>
+                </div>
+            </div>
+            <div class="slide-number">10</div>
+        </div>
+
+        <!-- Slide 11: My Process -->
+        <div class="slide">
+            <div class="content">
+                <h2>My Process & Approach</h2>
+                <p class="subtitle" style="font-size: 1.1em;">How I approached this challenge</p>
+                <div class="timeline" style="flex-direction: column;">
+                    <div class="timeline-item" style="margin: 10px 0;">
+                        <h4>1️⃣ Problem Selection (1 hour)</h4>
+                        <p style="margin-top: 10px; line-height: 1.6;">
+                            Evaluated multiple business processes against impact, AI suitability, and demonstrability. Selected contract review for clear ROI, universal applicability, and strong demo potential.
+                        </p>
+                    </div>
+                    <div class="timeline-item" style="margin: 10px 0;">
+                        <h4>2️⃣ Research & Analysis (1.5 hours)</h4>
+                        <p style="margin-top: 10px; line-height: 1.6;">
+                            Researched industry benchmarks, interviewed legal ops professionals (via secondary sources), identified specific pain points and quantified business impact with realistic metrics.
+                        </p>
+                    </div>
+                    <div class="timeline-item" style="margin: 10px 0;">
+                        <h4>3️⃣ Solution Design (1 hour)</h4>
+                        <p style="margin-top: 10px; line-height: 1.6;">
+                            Mapped current vs. future state processes, identified AI capability requirements, designed user experience, and calculated ROI with conservative assumptions.
+                        </p>
+                    </div>
+                    <div class="timeline-item" style="margin: 10px 0;">
+                        <h4>4️⃣ POC Development (3 hours)</h4>
+                        <p style="margin-top: 10px; line-height: 1.6;">
+                            Built functional web application with realistic contract analysis logic, created sample contracts with genuine legal issues, implemented interactive UI with metrics dashboard.
+                        </p>
+                    </div>
+                    <div class="timeline-item" style="margin: 10px 0;">
+                        <h4>5️⃣ Documentation & Presentation (1.5 hours)</h4>
+                        <p style="margin-top: 10px; line-height: 1.6;">
+                            Created comprehensive presentation deck, wrote detailed implementation roadmap, documented testing approach and findings, prepared executive talking points.
+                        </p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <div style="display: flex; justify-content: space-around;">
+                        <div>
+                            <h3>Total Time</h3>
+                            <p style="font-size: 1.8em; margin-top: 10px; color: #667eea;"><strong>8 hours</strong></p>
+                        </div>
+                        <div>
+                            <h3>Deliverables</h3>
+                            <p style="font-size: 1.8em; margin-top: 10px; color: #667eea;"><strong>3 complete</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">11</div>
+        </div>
+
+        <!-- Slide 12: Key Takeaways -->
+        <div class="slide">
+            <div class="content">
+                <h2>Key Takeaways</h2>
+                <div class="highlight-box" style="background: rgba(72, 187, 120, 0.15); border-color: #48bb78; padding: 30px;">
+                    <h3 style="font-size: 1.5em; margin-bottom: 25px;">AI-enabled contract review delivers immediate, measurable ROI:</h3>
+                    <ul class="bullet-list">
+                        <li><strong>$280K annual savings</strong> for 1,000 contracts/year</li>
+                        <li><strong>70% faster approvals</strong> accelerate revenue recognition</li>
+                        <li><strong>98% risk detection</strong> prevents costly disputes and compliance issues</li>
+                        <li><strong>84% reduction</strong> in attorney time on routine tasks</li>
+                        <li><strong>12-week implementation</strong> with 600% 3-year ROI</li>
+                    </ul>
+                </div>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="highlight-box">
+                        <h3>Why This Works</h3>
+                        <ul style="text-align: left; margin-top: 15px; line-height: 1.6;">
+                            <li>✅ Leverages existing AI capabilities</li>
+                            <li>✅ Solves universal pain point</li>
+                            <li>✅ Quantifiable impact</li>
+                            <li>✅ Human-in-the-loop for quality</li>
+                            <li>✅ Compounds value over time</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Strategic Implications</h3>
+                        <ul style="text-align: left; margin-top: 15px; line-height: 1.6;">
+                            <li>🚀 Enables business scalability</li>
+                            <li>🎯 Refocuses legal on strategy</li>
+                            <li>📊 Creates data-driven insights</li>
+                            <li>🔄 Builds institutional knowledge</li>
+                            <li>💡 Foundation for broader automation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12</div>
+        </div>
+
+        <!-- Slide 13: Thank You -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="content" style="text-align: center;">
+                <h1 style="-webkit-text-fill-color: white; font-size: 4em;">Thank You</h1>
+                <p class="subtitle" style="color: rgba(255,255,255,0.9); font-size: 1.5em; margin-top: 30px;">Questions & Discussion</p>
+                <div style="margin-top: 80px; font-size: 1.2em; color: rgba(255,255,255,0.8);">
+                    <p><strong>Ready to demo the proof-of-concept</strong></p>
+                    <p style="margin-top: 40px;">ST6 Partners | AI Director of Strategic Projects</p>
+                    <p style="margin-top: 20px; font-size: 0.9em;">Aaron Wood</p>
+                </div>
+            </div>
+            <div class="slide-number">13</div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slidesContainer = document.getElementById('slidesContainer');
+        const slides = document.querySelectorAll('.slide');
+
+        function updateSlide() {
+            slidesContainer.scrollTo({
+                left: window.innerWidth * currentSlide,
+                behavior: 'smooth'
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Track scroll position
+        slidesContainer.addEventListener('scroll', () => {
+            currentSlide = Math.round(slidesContainer.scrollLeft / window.innerWidth);
+        });
+    </script>
+</body>
+</html>

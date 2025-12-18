@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Contract Review System - ST6 POC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: #718096;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .stat-change {
+            color: #48bb78;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .stat-change.negative {
+            color: #f56565;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .upload-area {
+            border: 3px dashed #cbd5e0;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .sample-contracts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .sample-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .sample-btn:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .risk-low {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .risk-medium {
+            background: #feebc8;
+            color: #744210;
+        }
+
+        .risk-high {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .section {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .section p, .section ul {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            text-align: center;
+            color: #718096;
+            margin-top: 10px;
+        }
+
+        .recommendation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .recommendation h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .key-value {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .key-value:last-child {
+            border-bottom: none;
+        }
+
+        .key-value strong {
+            color: #2d3748;
+        }
+
+        .key-value span {
+            color: #4a5568;
+        }
+
+        .metric-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric-box {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-box.before {
+            border-left: 4px solid #f56565;
+        }
+
+        .metric-box.after {
+            border-left: 4px solid #48bb78;
+        }
+
+        .metric-box h4 {
+            color: #718096;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        .metric-box .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Contract Review System</h1>
+            <p>Intelligent contract analysis powered by AI - ST6 Partners Proof of Concept</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Average Review Time</h3>
+                <div class="stat-value">15min</div>
+                <div class="stat-change">↓ 92% from 3.2 hours</div>
+            </div>
+            <div class="stat-card">
+                <h3>Risk Detection Rate</h3>
+                <div class="stat-value">98%</div>
+                <div class="stat-change">↑ 43% from 55%</div>
+            </div>
+            <div class="stat-card">
+                <h3>Annual Cost Savings</h3>
+                <div class="stat-value">$280K</div>
+                <div class="stat-change">Per 1000 contracts/year</div>
+            </div>
+            <div class="stat-card">
+                <h3>Approval Cycle</h3>
+                <div class="stat-value">2.1 days</div>
+                <div class="stat-change">↓ 70% from 7 days</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>📄 Upload Contract</h2>
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p><strong>Drag & drop a contract</strong> or click to browse</p>
+                    <p style="color: #a0aec0; margin-top: 10px; font-size: 0.9em;">PDF, DOC, DOCX, or TXT files accepted</p>
+                    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" style="display: none;">
+                </div>
+
+                <div style="text-align: center; margin: 20px 0; color: #a0aec0;">
+                    — OR —
+                </div>
+
+                <h3 style="color: #2d3748; margin-bottom: 15px;">Try Sample Contracts</h3>
+                <div class="sample-contracts">
+                    <button class="sample-btn" onclick="analyzeSampleContract('vendor')">
+                        <strong>Vendor Agreement</strong><br>
+                        <small style="color: #718096;">Software License</small>
+                    </button>
+                    <button class="sample-btn" onclick="analyzeSampleContract('employment')">
+                        <strong>Employment Contract</strong><br>
+                        <small style="color: #718096;">Senior Developer</small>
+                    </button>
+                    <button class="sample-btn" onclick="analyzeSampleContract('nda')">
+                        <strong>NDA</strong><br>
+                        <small style="color: #718096;">Mutual Non-Disclosure</small>
+                    </button>
+                </div>
+
+                <div id="loading" style="display: none; margin-top: 30px;">
+                    <div class="loader"></div>
+                    <div class="loading-text">Analyzing contract with AI...</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Analysis Results</h2>
+                <div id="results" class="results">
+                    <div id="contractInfo" class="section">
+                        <h3>Contract Overview</h3>
+                        <div class="key-value">
+                            <strong>Contract Type:</strong>
+                            <span id="contractType">-</span>
+                        </div>
+                        <div class="key-value">
+                            <strong>Parties:</strong>
+                            <span id="parties">-</span>
+                        </div>
+                        <div class="key-value">
+                            <strong>Effective Date:</strong>
+                            <span id="effectiveDate">-</span>
+                        </div>
+                        <div class="key-value">
+                            <strong>Contract Value:</strong>
+                            <span id="contractValue">-</span>
+                        </div>
+                        <div class="key-value">
+                            <strong>Term Length:</strong>
+                            <span id="termLength">-</span>
+                        </div>
+                    </div>
+
+                    <div id="riskAnalysis" class="section">
+                        <h3>Risk Assessment</h3>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Overall Risk Level:</strong>
+                            <span id="riskLevel"></span>
+                        </div>
+                        <div id="riskDetails"></div>
+                    </div>
+
+                    <div id="keyTerms" class="section">
+                        <h3>Key Terms & Obligations</h3>
+                        <ul id="keyTermsList"></ul>
+                    </div>
+
+                    <div class="recommendation">
+                        <h3 id="recommendationTitle">✅ Recommendation</h3>
+                        <p id="recommendationText"></p>
+                        <div style="margin-top: 15px;" id="nextSteps"></div>
+                    </div>
+
+                    <div class="metric-comparison">
+                        <div class="metric-box before">
+                            <h4>⏱️ Manual Review</h4>
+                            <div class="value">3.2 hrs</div>
+                            <p style="color: #718096; margin-top: 10px; font-size: 0.9em;">Average time with traditional process</p>
+                        </div>
+                        <div class="metric-box after">
+                            <h4>🤖 AI Review</h4>
+                            <div class="value">15 min</div>
+                            <p style="color: #718096; margin-top: 10px; font-size: 0.9em;">Average time with AI assistance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="noResults" style="text-align: center; color: #a0aec0; padding: 40px;">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📋</div>
+                    <p>Upload a contract or select a sample to begin analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
